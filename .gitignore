@@ -1,5 +1,7 @@
 *.o
-factory
-data/
 *.zip
 *.tar
+*.tar.gz
+
+factory
+data/

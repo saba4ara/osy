@@ -1,0 +1,166 @@
+Archive member included to satisfy reference by file (symbol)
+
+libc.a(start.o)               (_start)
+libc.a(stdio.o)               hello.o (printf)
+
+Merging object attributes
+
+
+Merging program properties
+
+Removed property 0xc0000002 to merge hello.o (0x3) and libc.a(start.o) (not found)
+Removed property 0xc0000002 to merge hello.o (not found) and libc.a(stdio.o) (0x3)
+
+Discarded input sections
+
+ .comment       0x0000000000000000       0x27 hello.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 hello.o
+ .note.gnu.property
+                0x0000000000000000       0x20 hello.o
+ .data          0x0000000000000000        0x0 libc.a(start.o)
+ .bss           0x0000000000000000        0x0 libc.a(start.o)
+ .note.GNU-stack
+                0x0000000000000000        0x0 libc.a(start.o)
+ .data          0x0000000000000000        0x0 libc.a(stdio.o)
+ .comment       0x0000000000000000       0x27 libc.a(stdio.o)
+ .note.GNU-stack
+                0x0000000000000000        0x0 libc.a(stdio.o)
+ .note.gnu.property
+                0x0000000000000000       0x20 libc.a(stdio.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x00007ffffffff000                stack_top = 0x7ffffffff000
+                0x0000000000400000                . = 0x400000
+                0x00000000004000b0                . = (. + SIZEOF_HEADERS)
+
+.text           0x00000000004000c0      0x669
+ *(.text*)
+ .text          0x00000000004000c0       0x84 hello.o
+                0x00000000004000c0                brk
+                0x00000000004000cc                main
+ .text          0x0000000000400144       0x11 libc.a(start.o)
+                0x0000000000400144                _start
+ *fill*         0x0000000000400155       0x2b 
+ .text          0x0000000000400180      0x516 libc.a(stdio.o)
+                0x00000000004002dc                vprintf
+                0x00000000004005da                printf
+                0x0000000000400677                puts
+ *(.rodata*)
+ .rodata.str1.1
+                0x0000000000400696       0x5a hello.o
+                                         0x3e (size before relaxing)
+ .rodata.str1.8
+                0x00000000004006f0       0x39 hello.o
+ .rodata.str1.1
+                0x0000000000400729        0x0 libc.a(stdio.o)
+                                         0x1c (size before relaxing)
+
+.iplt           0x0000000000400729        0x0
+ .iplt          0x0000000000400729        0x0 hello.o
+
+.rela.dyn       0x0000000000400730        0x0
+ .rela.got      0x0000000000400730        0x0 hello.o
+ .rela.iplt     0x0000000000400730        0x0 hello.o
+ .rela.text     0x0000000000400730        0x0 hello.o
+                0x0000000000401000                . = ALIGN (0x1000)
+
+.data           0x0000000000401000        0x8
+                0x0000000000401000        0x1 BYTE 0x42
+ *(.data*)
+ *fill*         0x0000000000401001        0x3 
+ .data          0x0000000000401004        0x4 hello.o
+                0x0000000000401004                initialized_var
+
+.got            0x0000000000401008        0x0
+ .got           0x0000000000401008        0x0 hello.o
+
+.got.plt        0x0000000000401008        0x0
+ .got.plt       0x0000000000401008        0x0 hello.o
+
+.igot.plt       0x0000000000401008        0x0
+ .igot.plt      0x0000000000401008        0x0 hello.o
+
+.bss            0x0000000000401020       0xa4
+ *(.bss*)
+ .bss           0x0000000000401020        0x4 hello.o
+                0x0000000000401020                uninitialized_var
+ *fill*         0x0000000000401024       0x1c 
+ .bss           0x0000000000401040       0x84 libc.a(stdio.o)
+ *(COMMON)
+                [!provide]                        PROVIDE (BSS_E = .)
+
+/DISCARD/
+ *(.note*)
+ *(.comment)
+ *(.eh_frame*)
+ *(.gnu_debuglink)
+ *(.gnu.lto_*)
+LOAD hello.o
+LOAD libc.a
+OUTPUT(hello elf64-x86-64)
+
+.debug_info     0x0000000000000000      0x80f
+ .debug_info    0x0000000000000000      0x234 hello.o
+ .debug_info    0x0000000000000234       0x28 libc.a(start.o)
+ .debug_info    0x000000000000025c      0x5b3 libc.a(stdio.o)
+
+.debug_abbrev   0x0000000000000000      0x319
+ .debug_abbrev  0x0000000000000000      0x141 hello.o
+ .debug_abbrev  0x0000000000000141       0x14 libc.a(start.o)
+ .debug_abbrev  0x0000000000000155      0x1c4 libc.a(stdio.o)
+
+.debug_loclists
+                0x0000000000000000      0x4fa
+ .debug_loclists
+                0x0000000000000000       0x3b hello.o
+ .debug_loclists
+                0x000000000000003b      0x4bf libc.a(stdio.o)
+
+.debug_aranges  0x0000000000000000       0x90
+ .debug_aranges
+                0x0000000000000000       0x30 hello.o
+ .debug_aranges
+                0x0000000000000030       0x30 libc.a(start.o)
+ .debug_aranges
+                0x0000000000000060       0x30 libc.a(stdio.o)
+
+.debug_line     0x0000000000000000      0x492
+ .debug_line    0x0000000000000000       0x94 hello.o
+ .debug_line    0x0000000000000094       0x4d libc.a(start.o)
+ .debug_line    0x00000000000000e1      0x3b1 libc.a(stdio.o)
+
+.debug_str      0x0000000000000000      0x2c5
+ .debug_str     0x0000000000000000      0x2c5 hello.o
+                                        0x160 (size before relaxing)
+ .debug_str     0x00000000000002c5        0x0 libc.a(start.o)
+                                         0x92 (size before relaxing)
+ .debug_str     0x00000000000002c5        0x0 libc.a(stdio.o)
+                                        0x22f (size before relaxing)
+
+.debug_line_str
+                0x0000000000000000       0xf6
+ .debug_line_str
+                0x0000000000000000       0xf6 hello.o
+                                        0x122 (size before relaxing)
+ .debug_line_str
+                0x00000000000000f6        0x0 libc.a(start.o)
+                                         0x86 (size before relaxing)
+ .debug_line_str
+                0x00000000000000f6        0x0 libc.a(stdio.o)
+                                        0x168 (size before relaxing)
+
+.debug_frame    0x0000000000000000      0x178
+ .debug_frame   0x0000000000000000       0x58 hello.o
+ .debug_frame   0x0000000000000058      0x120 libc.a(stdio.o)
+
+.debug_rnglists
+                0x0000000000000000       0x22
+ .debug_rnglists
+                0x0000000000000000       0x22 libc.a(stdio.o)

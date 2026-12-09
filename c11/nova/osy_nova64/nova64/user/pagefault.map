@@ -1,0 +1,116 @@
+Archive member included to satisfy reference by file (symbol)
+
+libc.a(start.o)               (_start)
+
+Merging object attributes
+
+
+Merging program properties
+
+Removed property 0xc0000002 to merge pagefault.o (0x3) and libc.a(start.o) (not found)
+
+Discarded input sections
+
+ .data          0x0000000000000000        0x0 pagefault.o
+ .bss           0x0000000000000000        0x0 pagefault.o
+ .comment       0x0000000000000000       0x27 pagefault.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 pagefault.o
+ .note.gnu.property
+                0x0000000000000000       0x20 pagefault.o
+ .data          0x0000000000000000        0x0 libc.a(start.o)
+ .bss           0x0000000000000000        0x0 libc.a(start.o)
+ .note.GNU-stack
+                0x0000000000000000        0x0 libc.a(start.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x00007ffffffff000                stack_top = 0x7ffffffff000
+                0x0000000000400000                . = 0x400000
+                0x00000000004000b0                . = (. + SIZEOF_HEADERS)
+
+.text           0x00000000004000b0       0x26
+ *(.text*)
+ .text          0x00000000004000b0       0x15 pagefault.o
+                0x00000000004000b0                main
+ .text          0x00000000004000c5       0x11 libc.a(start.o)
+                0x00000000004000c5                _start
+ *(.rodata*)
+
+.iplt           0x00000000004000d6        0x0
+ .iplt          0x00000000004000d6        0x0 pagefault.o
+                0x0000000000401000                . = ALIGN (0x1000)
+
+.data           0x0000000000401000        0x1
+                0x0000000000401000        0x1 BYTE 0x42
+ *(.data*)
+
+.got            0x0000000000401008        0x0
+ .got           0x0000000000401008        0x0 pagefault.o
+
+.got.plt        0x0000000000401008        0x0
+ .got.plt       0x0000000000401008        0x0 pagefault.o
+
+.igot.plt       0x0000000000401008        0x0
+ .igot.plt      0x0000000000401008        0x0 pagefault.o
+
+.rela.dyn       0x0000000000401008        0x0
+ .rela.got      0x0000000000401008        0x0 pagefault.o
+ .rela.iplt     0x0000000000401008        0x0 pagefault.o
+ .rela.text     0x0000000000401008        0x0 pagefault.o
+
+.bss            0x0000000000401001        0x0
+ *(.bss*)
+ *(COMMON)
+                [!provide]                        PROVIDE (BSS_E = .)
+
+/DISCARD/
+ *(.note*)
+ *(.comment)
+ *(.eh_frame*)
+ *(.gnu_debuglink)
+ *(.gnu.lto_*)
+LOAD pagefault.o
+LOAD libc.a
+OUTPUT(pagefault elf64-x86-64)
+
+.debug_info     0x0000000000000000       0x81
+ .debug_info    0x0000000000000000       0x59 pagefault.o
+ .debug_info    0x0000000000000059       0x28 libc.a(start.o)
+
+.debug_abbrev   0x0000000000000000       0x54
+ .debug_abbrev  0x0000000000000000       0x40 pagefault.o
+ .debug_abbrev  0x0000000000000040       0x14 libc.a(start.o)
+
+.debug_aranges  0x0000000000000000       0x60
+ .debug_aranges
+                0x0000000000000000       0x30 pagefault.o
+ .debug_aranges
+                0x0000000000000030       0x30 libc.a(start.o)
+
+.debug_line     0x0000000000000000       0xa5
+ .debug_line    0x0000000000000000       0x58 pagefault.o
+ .debug_line    0x0000000000000058       0x4d libc.a(start.o)
+
+.debug_str      0x0000000000000000      0x171
+ .debug_str     0x0000000000000000      0x171 pagefault.o
+                                         0xdf (size before relaxing)
+ .debug_str     0x0000000000000171        0x0 libc.a(start.o)
+                                         0x92 (size before relaxing)
+
+.debug_line_str
+                0x0000000000000000       0x92
+ .debug_line_str
+                0x0000000000000000       0x92 pagefault.o
+                                        0x118 (size before relaxing)
+ .debug_line_str
+                0x0000000000000092        0x0 libc.a(start.o)
+                                         0x86 (size before relaxing)
+
+.debug_frame    0x0000000000000000       0x30
+ .debug_frame   0x0000000000000000       0x30 pagefault.o
